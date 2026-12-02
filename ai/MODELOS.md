@@ -32,3 +32,11 @@ Los modelos se guardan en `ai/models/` y el código de terceros en `ai/vendor/`.
 
 - **No se usa InsightFace** (`buffalo_l`, licencia no comercial). Los modelos de InsightFace del repositorio de LivePortrait no se descargaron.
 - Tampoco se usan Wav2Lip (no comercial), inswapper/roop/FaceFusion (modelos no comerciales) ni SadTalker. La sincronía labial sale de la propia actuación original vía LivePortrait.
+
+## Doblaje al español (DLU2_02_APL, dic. 2026)
+| Modelo | Fuente oficial | Licencia | Uso |
+|---|---|---|---|
+| Kokoro-82M (voz `ef_dora`, español) | huggingface.co/hexgrad/Kokoro-82M | **Apache-2.0** | Voz sintética genérica en español. **No es un clon** de la voz de la presentadora (clonar requeriría su consentimiento). Necesita `espeak-ng`. |
+| Demucs `htdemucs` | github.com/facebookresearch/demucs | **MIT** | Separa la voz original de la música y el ambiente; se conserva solo `no_vocals`. |
+
+- Guion: los subtítulos oficiales en español incrustados en el video (sin traducción nueva). Script: `ai/dub_es.py`, guion `ai/doblaje/<slug>_es.json`.

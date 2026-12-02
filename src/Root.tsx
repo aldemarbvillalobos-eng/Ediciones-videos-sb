@@ -9,6 +9,7 @@ import { dlu202aplIaMuestra } from "./videos/dlu2-02-apl-ia-muestra";
 import { SlideList } from "./brand/SlideList";
 import { Intro } from "./brand/Intro";
 import { Outro } from "./brand/Outro";
+import { AiBadge } from "./brand/AiBadge";
 
 // Registrar cada video editado como un <Composition> dentro de la carpeta "Entregas".
 export const RemotionRoot: React.FC = () => {
@@ -89,6 +90,11 @@ export const RemotionRoot: React.FC = () => {
           durationInFrames={138}
           defaultProps={{ credit: "Desarrolle el líder que está en usted · Contenido original de John C. Maxwell" }}
         />
+      </Folder>
+      <Folder name="Avisos">
+        {/* Aviso de doblaje (se superpone con FFmpeg sobre la versión aprobada) */}
+        <Composition id="badge-doblaje-es" component={AiBadge} fps={30} width={1920} height={1080} durationInFrames={60}
+          defaultProps={{ text: "Versión en español · Doblaje con voz sintética (IA)" }} />
       </Folder>
       <Folder name="Diapositivas">
         {/* DLU2_02_APL «¿QUÉ ES MÁS IMPORTANTE?» — texto y tiempos exactos del original (OCR + revisión visual).

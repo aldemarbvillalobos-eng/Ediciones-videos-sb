@@ -162,3 +162,11 @@ No cambies este diseño ni experimentes con estilos nuevos sin autorización. Co
    - usa el audio original, con un fundido de salida de 1 s.
 8. **Intro y cierre:** la intro original se sustituye por la de Sensation y el cierre original (cortinillas del curso) se elimina. La autoría queda en la intro y el cierre de Sensation: «Contenido original de John C. Maxwell».
 9. **Render:** `scripts/render.sh <id>` y después QC: `ai/qc_composite.py` por tramo y revisión de fotogramas en cada plano, diapositiva y transición.
+
+### Doblaje al español (pedido del cliente, dic. 2026)
+- Se descarta la presentadora virtual: la versión vigente es la de estudio aprobada con la presentadora original.
+- `ai/dub_es.py ai/doblaje/<slug>_es.json <master.mp4> <offset_s> ai/cache/doblaje_<slug>`: Demucs separa la voz original, Kokoro-82M (`ef_dora`, voz genérica, no clonada) lee los subtítulos oficiales en español, cada frase se ajusta a su ventana (velocidad máx. ×1,32, sin solaparse) y se iguala la sonoridad a la voz original.
+- Guion = subtítulos oficiales por oración; los textos de diapositivas sin subtítulo se leen tal cual. Pronunciación: «John» → «Yon», «3R» → «tres erres».
+- Mezcla en el video final con `adelay` = inicio del contenido (DLU2_02_APL: 3,733 s), loudnorm a −19 LUFS / −1,5 dBTP y aviso «Versión en español · Doblaje con voz sintética (IA)» (composición `badge-doblaje-es`) durante unos 8 s.
+- QC: Whisper en español sobre la mezcla (texto completo) y comprobación de que no queda voz en inglés en `no_vocals`.
+- Entrega: `salida/dlu2-02-apl-final-es.mp4`.
