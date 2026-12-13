@@ -113,6 +113,16 @@ export const RemotionRoot: React.FC = () => {
           durationInFrames={105}
           defaultProps={{ kicker: "Portal Sensation Brands", title: "Introducción al portal", outFrames: 1 }}
         />
+        {/* Introduccion_al_Portal_SB-2.mp4: «En este segundo video vamos a ver las siguientes opciones… del portal… el menú». */}
+        <Composition
+          id="portal-sb-2-intro"
+          component={Intro}
+          fps={30}
+          width={1784}
+          height={1080}
+          durationInFrames={105}
+          defaultProps={{ kicker: "Portal Sensation Brands", title: "Introducción al portal", subtitle: "Parte 2 · El menú del portal", outFrames: 1 }}
+        />
         <Composition
           id="portal-sb-cierre"
           component={Outro}
