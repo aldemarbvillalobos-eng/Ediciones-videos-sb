@@ -40,3 +40,11 @@ Los modelos se guardan en `ai/models/` y el código de terceros en `ai/vendor/`.
 | Demucs `htdemucs` | github.com/facebookresearch/demucs | **MIT** | Separa la voz original de la música y el ambiente; se conserva solo `no_vocals`. |
 
 - Guion: los subtítulos oficiales en español incrustados en el video (sin traducción nueva). Script: `ai/dub_es.py`, guion `ai/doblaje/<slug>_es.json`.
+
+## Limpieza de voz (dic. 2026)
+| Modelo | Fuente | Licencia | Uso |
+|---|---|---|---|
+| DeepFilterNet3 | raw.githubusercontent.com/Rikorose/DeepFilterNet/main/models/DeepFilterNet3.zip → `ai/models/deepfilternet/` | MIT / Apache-2.0 | Reducción de ruido de voz a 48 kHz (≈1,2× tiempo real en CPU). |
+
+- Entorno **aparte** `.venv-df/` (Python 3.11, torch/torchaudio 2.1.2 CPU, `deepfilternet`, `numpy<2`). No se instala en `.venv-ai`: baja numpy a 1.26 y rompe OpenCV/MediaPipe.
+- Uso: `.venv-df/bin/deepFilter -m ai/models/deepfilternet/DeepFilterNet3 --atten-lim 30 <in.wav> -o <dir>`.

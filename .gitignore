@@ -19,3 +19,4 @@ public/procesados/*
 ai/models/
 ai/vendor/
 ai/cache/
+.venv-df/

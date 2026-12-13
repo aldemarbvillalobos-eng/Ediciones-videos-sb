@@ -171,3 +171,10 @@ No cambies este diseño ni experimentes con estilos nuevos sin autorización. Co
 - Mezcla en el video final (`salida/dlu2-02-apl-final.mp4`, video copiado sin recodificar) con `adelay` = inicio del contenido (DLU2_02_APL: 3,733 s) y loudnorm a −19 LUFS / −1,5 dBTP. **Sin aviso en pantalla** (el cliente pidió quitarlo; la composición `badge-doblaje-es` queda sin usar).
 - QC: Whisper en español sobre la mezcla (texto completo) y comprobación de que no queda voz en inglés en `no_vocals`.
 - Entrega: `salida/dlu2-02-apl-final-es.mp4`.
+
+## Videos del portal (grabaciones de pantalla de Sensation Brands)
+- `Introduccion_al_Portal_SB.mp4` (1784×1080, 30 fps, 14:24). Pedido: logo SB, mejorar el audio y analizar mejoras. Sin cortes de contenido.
+- **Audio:** DeepFilterNet3 (`.venv-df`) → `highpass 75, EQ −2 dB a 250 Hz, +2 dB a 3,2 kHz, highshelf +2 dB a 6 kHz, deesser, compresor 2,5:1` → −16 LUFS en estéreo (en mono, medir y restar 3 dB) con limitador. La voz original tiene banda limitada (~8 kHz, micrófono Bluetooth): no se puede recuperar.
+- **Logo:** placa morada con borde dorado (162×36 en 1594,25) sobre «Pregunta a Gemini» de la barra del navegador. Solo visible cuando la barra está en su sitio (error medio <16 respecto a un fotograma de referencia, huecos <0,5 s rellenados, tramos <1,5 s descartados, fundidos de 9 fotogramas) → pista `ai/cache/<slug>/logo_track.mov` (qtrle con alfa).
+- Intro `portal-sb-intro` (3,5 s) y cierre `portal-sb-cierre` (carpeta "Portal" de `Root.tsx`). Montaje: `public/procesados/introduccion-al-portal-sb/render_portal.sh`.
+- Análisis de mejoras entregado: `salida/introduccion-al-portal-sb-ANALISIS.md`.

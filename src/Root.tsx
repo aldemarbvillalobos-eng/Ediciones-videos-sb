@@ -91,6 +91,28 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{ credit: "Desarrolle el líder que está en usted · Contenido original de John C. Maxwell" }}
         />
       </Folder>
+      <Folder name="Portal">
+        {/* Introduccion_al_Portal_SB.mp4 (grabación de pantalla, 1784×1080, 30 fps). Título según el nombre del archivo
+            y la narración («bienvenidos al portal de Sensation Brands… en este primer video… una introducción de cómo es el portal»). */}
+        <Composition
+          id="portal-sb-intro"
+          component={Intro}
+          fps={30}
+          width={1784}
+          height={1080}
+          durationInFrames={105}
+          defaultProps={{ kicker: "Portal Sensation Brands", title: "Introducción al portal", outFrames: 1 }}
+        />
+        <Composition
+          id="portal-sb-cierre"
+          component={Outro}
+          fps={30}
+          width={1784}
+          height={1080}
+          durationInFrames={138}
+          defaultProps={{}}
+        />
+      </Folder>
       <Folder name="Avisos">
         {/* Aviso de doblaje (se superpone con FFmpeg sobre la versión aprobada) */}
         <Composition id="badge-doblaje-es" component={AiBadge} fps={30} width={1920} height={1080} durationInFrames={60}
