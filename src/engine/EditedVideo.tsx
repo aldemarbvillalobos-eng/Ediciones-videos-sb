@@ -47,7 +47,7 @@ export const EditedVideo: React.FC<{ edit: Edit }> = ({ edit }) => {
               }
             />
           </ZoomFrame>
-          <BrandCaptions captions={edit.captions} sourceOffsetMs={s.start * 1000} keywords={edit.keywords} position={edit.captionsPosition} />
+          <BrandCaptions captions={edit.captions} sourceOffsetMs={s.start * 1000} keywords={edit.keywords} position={edit.captionsPosition} boxOpacity={edit.captionsBoxOpacity} />
         </Sequence>
       ))}
 

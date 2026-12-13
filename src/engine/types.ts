@@ -49,6 +49,8 @@ export type Edit = {
   music?: { src: string; volume: number; startAt?: number };
   keywords?: string[];
   captionsPosition?: "bottom" | "top";
+  /** opacidad de la caja de subtítulos (por defecto 0.62) */
+  captionsBoxOpacity?: number;
   segments: Segment[];
   overlays: Overlay[];
   captions: Caption[];

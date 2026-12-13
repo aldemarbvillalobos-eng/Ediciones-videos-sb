@@ -48,7 +48,9 @@ export const BrandCaptions: React.FC<{
   sourceOffsetMs: number;
   keywords?: string[];
   position?: "bottom" | "top";
-}> = ({ captions, sourceOffsetMs, keywords = [], position = "bottom" }) => {
+  /** opacidad de la caja (más alta sobre fondos cargados, p. ej. grabaciones de pantalla) */
+  boxOpacity?: number;
+}> = ({ captions, sourceOffsetMs, keywords = [], position = "bottom", boxOpacity = 0.62 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { u, vertical, width, safeY, height } = useLayout();
@@ -84,7 +86,7 @@ export const BrandCaptions: React.FC<{
           fontWeight: 600,
           lineHeight: 1.28,
           color: C.white,
-          background: "rgba(30,11,48,0.62)",
+          background: `rgba(30,11,48,${boxOpacity})`,
           padding: `${10 * u}px ${26 * u}px ${12 * u}px`,
           borderRadius: 14 * u,
           boxDecorationBreak: "clone",
