@@ -123,6 +123,25 @@ export const RemotionRoot: React.FC = () => {
           durationInFrames={105}
           defaultProps={{ kicker: "Portal Sensation Brands", title: "Introducción al portal", subtitle: "Parte 2 · El menú del portal", outFrames: 1 }}
         />
+        {/* Títulos según el nombre de los archivos (los originales son de 60 fps: la intro se renderiza a 30 y se duplica a 60). */}
+        <Composition
+          id="portal-sb-pedido-intro"
+          component={Intro}
+          fps={30}
+          width={1784}
+          height={1080}
+          durationInFrames={105}
+          defaultProps={{ kicker: "Portal Sensation Brands", title: "Cómo realizar un pedido", outFrames: 1 }}
+        />
+        <Composition
+          id="portal-sb-perfil-intro"
+          component={Intro}
+          fps={30}
+          width={1784}
+          height={1080}
+          durationInFrames={105}
+          defaultProps={{ kicker: "Portal Sensation Brands", title: "Cómo editar tu perfil", outFrames: 1 }}
+        />
         <Composition
           id="portal-sb-cierre"
           component={Outro}
