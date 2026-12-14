@@ -143,6 +143,15 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{ kicker: "Portal Sensation Brands", title: "Cómo editar tu perfil", outFrames: 1 }}
         />
         <Composition
+          id="portal-sb-contactos-intro"
+          component={Intro}
+          fps={30}
+          width={1784}
+          height={1080}
+          durationInFrames={105}
+          defaultProps={{ kicker: "Portal Sensation Brands", title: "Cómo gestionar tus contactos", outFrames: 1 }}
+        />
+        <Composition
           id="portal-sb-cierre"
           component={Outro}
           fps={30}
